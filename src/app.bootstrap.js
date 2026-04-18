@@ -16,6 +16,7 @@ function bootstrap() {
   app.use("/auth", authRoutes)
   app.use("/user", userRoutes)
   app.use("/message", messageRoutes)
+  app.use("/upload", express.static("uploads"));
 
   app.use((req, res) => {
     return res.status(404).json({ message: "Invalid application routing" })
