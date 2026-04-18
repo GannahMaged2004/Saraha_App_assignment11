@@ -1,12 +1,28 @@
 import { Router } from "express";
-import { uploadImage } from "./user.controller.js";
-import {upload} from "../../services/image.sevice.js";
+import { getProfile } from "./user.controller.js";
+import { authMiddleware, authorize } from "../../middlewares/auth.middleware.js";
+import { upload } from "../../middlewares/upload.middleware.js";
+
 
 const router = Router();
 
 router.get("/", (req, res) => {
   res.json({ message: "User route working" });
 });
-router.post("/upload", upload.single("image"), uploadImage);
+
+router.get("/profile", authMiddleware, getProfile);
+
+router.get(
+  "/admin",
+  authMiddleware,
+  authorize("admin"),
+  (req, res) => {
+    res.json({ message: "Welcome admin" });
+  }
+);
+
+router.post("/upload", authMiddleware, upload.single("image"), (req, res) => {
+  res.json({ file: req.file });
+});
 
 export default router;

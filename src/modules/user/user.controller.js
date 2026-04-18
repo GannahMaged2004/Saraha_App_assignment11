@@ -1,15 +1,31 @@
-export const profile = (req, res) => {
-  const result = profileService(req.query.id)
-  return res.status(200).json({ message: "Profile", result })
-}
+import { Router } from "express";
+import { profile } from "./user.service.js";
+import { upload } from "../../services/multer.service.js";
 
-export const uploadImage = (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ message: "No file uploaded" })
+
+const router=Router()
+
+router.get("/" , (req,res,next)=>{
+    const result  = profile(req.query.id)
+    return res.status(200).json({message:"Profile" , result})
+})
+export default router
+
+
+export const uploadImage = [
+  upload.single("image"),
+  (req, res) => {
+    res.json({
+      message: "Uploaded successfully",
+      file: req.file,
+    });
+  },
+];
+
+export const getProfile = async (req, res, next) => {
+  try {
+    res.json({ user: req.user });
+  } catch (err) {
+    next(err);
   }
-
-  return res.json({
-    message: "File uploaded successfully",
-    filePath: `/upload/${req.file.filename}`,
-  })
-}
+};

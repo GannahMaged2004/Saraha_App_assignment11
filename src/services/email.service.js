@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer"
 
+
 export const sendEmail = async (to, subject, text) => {
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
@@ -18,3 +19,12 @@ export const sendEmail = async (to, subject, text) => {
     text,
   })
 }
+
+export const sendOTPEmail = async (email, otp) => {
+  return transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to: email,
+    subject: "Verify your account",
+    text: `Your OTP is ${otp}. It expires in 5 minutes.`,
+  });
+};
